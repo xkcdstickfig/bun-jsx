@@ -1,4 +1,5 @@
-import { serveHtml } from "./serve"
+// I wish both of these were built in to Bun's standard library!
+import { serveDir, serveHtml } from "./serve"
 
 const server = Bun.serve({
     routes: {
@@ -7,13 +8,16 @@ const server = Bun.serve({
                 <html>
                     <head>
                         <title>Bun FTW!</title>
+                        <link rel="stylesheet" href="/assets/style.css" />
                     </head>
                     <body>
                         <h1>Hello world</h1>
                     </body>
                 </html>
             )
-        }
+        },
+
+        "/assets/*": req => serveDir(req, "assets/")
     }
 })
 
